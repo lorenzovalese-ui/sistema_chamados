@@ -1,0 +1,16 @@
+{
+ "name": "api-fastify",
+ "version": "1.0.0",
+ "type": "module",
+ "main": "server.js",
+ "scripts": {
+  "start": "node --watch server.js"
+ },
+ "keywords": [],
+ "author": "",
+ "license": "ISC",
+ "dependencies": {
+  "fastify": "^5.8.2",
+  "pg": "^8.20.0"
+ }
+}
