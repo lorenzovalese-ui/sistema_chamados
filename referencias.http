@@ -1,0 +1,93 @@
+### 0. TESTE CONEXÃO (Verifica se o servidor está vivo)
+GET http://localhost:3000/
+
+###
+
+### 1. LISTAR USUÁRIOS (Deve retornar [] ou a lista de usuários)
+GET http://localhost:3000/usuarios
+
+###
+
+### 2. CADASTRO USUÁRIO (Ana)
+POST http://localhost:3000/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Ana Santos",
+  "email": "ana@empresa.com",
+  "senha": "123456"
+}
+
+###
+
+### 3. CRIAR USUÁRIO RESPONSÁVEL (João - Importante para o chamado)
+POST http://localhost:3000/usuarios
+Content-Type: application/json
+
+{
+  "nome": "João Responsável",
+  "email": "joao@ti.com",
+  "senha": "123456"
+}
+
+###
+
+### 4. VER USUÁRIOS CRIADOS (Confirme os IDs aqui)
+GET http://localhost:3000/usuarios
+
+###
+
+### 5. EDITAR USUÁRIO (Atenção: verifique se o ID da Ana é 1 no passo 4)
+PUT http://localhost:3000/usuarios/1
+Content-Type: application/json
+
+{
+  "nome": "Ana Silva",
+  "email": "ana.silva@empresa.com",
+  "senha": "nova_senha123"
+}
+
+###
+
+### 6. CRIAR CHAMADO (Use o ID do João que você viu no passo 4, ex: 2)
+POST http://localhost:3000/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Falha no login",
+  "descricao": "Usuários não conseguem logar",
+  "status": "aberto",
+  "id_responsavel": 2
+}
+
+###
+
+### 7. VER CHAMADO ESPECÍFICO (ID do chamado, ex: 1)
+GET http://localhost:3000/chamados/1
+
+###
+
+### 8. EDITAR CHAMADO
+PUT http://localhost:3000/chamados/1
+Content-Type: application/json
+
+{
+  "titulo": "Falha no login - RESOLVIDO",
+  "descricao": "Cache limpo, funcionando normal",
+  "status": "fechado"
+}
+
+###
+
+### 9. LISTAR TODOS OS CHAMADOS (Nova rota que adicionamos)
+GET http://localhost:3000/chamados
+
+###
+
+### 10. DELETAR CHAMADO (ID 2)
+DELETE http://localhost:3000/chamados/2
+
+###
+
+### 11. DELETAR USUÁRIO (ID 1)
+DELETE http://localhost:3000/users/1
