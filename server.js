@@ -14,7 +14,7 @@ const servidor = Fastify()
 
 // Rota de teste
 servidor.get('/status', async () => {
-    return { status: "Servidor Online 🚀" }
+    return { status: "Servidor Online " }
 })
 
 // --- ROTAS DE USUÁRIOS ---
@@ -104,7 +104,7 @@ servidor.put('/chamados/:id', async (request, reply) => {
 const start = async () => {
     try {
         await servidor.listen({ port: 3000, host: '0.0.0.0' })
-        console.log("Servidor rodando na porta 3000 🚀")
+        console.log("Servidor rodando na porta 3000 ")
     } catch (err) {
         servidor.log.error(err)
         process.exit(1)
